@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Special Day Cutu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:1;padding:1;box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:linear-gradient(135deg,#ffe6f0,#fdf6ff,#e6f7ff);
+transition:1s;
+}
+
+/* ================= GLOBAL BACKGROUND ENGINE ================= */
+
+.bg-layer{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.sparkle{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.8;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+
+.balloon{
+position:absolute;
+font-size:30px;
+animation:floatUp 14s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(110vh)}
+100%{transform:translateY(-10vh)}
+}
+
+.choco{
+position:absolute;
+font-size:22px;
+animation:fall 9s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+.cat{
+position:absolute;
+font-size:26px;
+animation:floatSide 6s ease-in-out infinite alternate;
+}
+@keyframes floatSide{
+from{transform:translateX(-20px)}
+to{transform:translateX(20px)}
+}
+
+/* ================= PAGES ================= */
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+.active{
+display:flex;
+animation:fade .8s ease;
+}
+@keyframes fade{
+from{opacity:0;transform:scale(.96)}
+to{opacity:1;transform:scale(1)}
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4f9a,#ff85c1);
+color:white;
+cursor:pointer;
+margin-top:20px;
+font-size:16px;
+transition:.3s;
+box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+button:hover{transform:scale(1.08)}
+
+input{
+padding:10px;
+border-radius:20px;
+border:1px solid #ccc;
+margin-top:15px;
+text-align:center;
+}
+
+.glow{
+font-family:'Dancing Script',cursive;
+font-size:44px;
+color:#ff1493;
+text-shadow:0 0 12px #ff69b4,0 0 25px #ff1493;
+}
+
+.musicBtn{
+position:fixed;
+top:20px;
+right:20px;
+background:#ff4f9a;
+width:50px;
+height:50px;
+border-radius:50%;
+border:none;
+color:white;
+font-size:22px;
+cursor:pointer;
+z-index:9999;
+}
+
+/* ================= FRAMES ================= */
+
+.frame{
+padding:15px;
+border:8px solid gold;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,215,0,.6);
+background:white;
+margin-top:20px;
+}
+.frame img{
+width:220px;
+border-radius:20px;
+}
+
+/* ================= DIARY CARD ================= */
+
+.diary{
+background:#fff8dc;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(0,0,0,.25);
+max-width:800px;
+font-family:'Pacifico',cursive;
+font-size:18px;
+line-height:1.6;
+}
+
+/* ================= WORD ANIMATION ================= */
+
+.word span{
+opacity:0;
+display:inline-block;
+transform:translateY(10px);
+animation:wordIn .5s forwards;
+}
+@keyframes wordIn{
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ================= REALISTIC 3D CAKE ================= */
+
+.scene{
+perspective:1000px;
+}
+
+.cake{
+width:220px;
+height:180px;
+position:relative;
+transform-style:preserve-3d;
+animation:rotateCake 12s linear infinite;
+}
+@keyframes rotateCake{
+from{transform:rotateY(0deg)}
+to{transform:rotateY(360deg)}
+}
+
+.layer{
+position:absolute;
+width:220px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(#ff9ecb,#ff5fa2);
+box-shadow:0 8px 15px rgba(0,0,0,.2);
+}
+
+.layer:nth-child(2){
+top:60px;
+background:linear-gradient(#ffb6d9,#ff80b3);
+}
+
+.layer:nth-child(3){
+top:120px;
+background:linear-gradient(#ffd1e8,#ff9ecb);
+}
+
+.candle{
+position:absolute;
+width:10px;
+height:40px;
+background:white;
+top:-40px;
+left:105px;
+}
+
+.flame{
+width:15px;
+height:20px;
+background:radial-gradient(circle,orange,yellow);
+border-radius:50%;
+position:absolute;
+top:-20px;
+left:-3px;
+animation:flicker .15s infinite alternate;
+}
+@keyframes flicker{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+.smoke{
+position:absolute;
+width:8px;
+height:8px;
+background:gray;
+border-radius:50%;
+top:-25px;
+left:1px;
+opacity:.7;
+animation:smokeUp 2s forwards;
+}
+@keyframes smokeUp{
+to{transform:translateY(-40px);opacity:0}
+}
+
+/* ================= FIREWORKS ================= */
+
+#fireCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+/* ================= SPACING FIX ================= */
+.page h1,
+.page h2,
+.page p {
+    margin-bottom: 15px;
+}
+
+.diary br {
+    margin-bottom: 8px;
+}
+
+.word span {
+    margin-right: 4px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-layer" id="bg"></div>
+<canvas id="fireCanvas"></canvas>
+
+ <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<button class="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1 class="glow">Your Special Day Cutu 🎀</h1>
+<p>Enter Password</p>
+<p>Hint :- Your Nickname Cutu😋</p>
+<input type="password" id="pass">
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1 class="glow">A Day Made Just For You Cutu</h1>
+<h2 class="glow">Miss. ANJALI</h2>
+<button onclick="nextPage(2)">Click to enter your surprise🫣</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Happiest Birthday To Someone Truly Special🌷</h1>
+<p id="wishText" class="word" style="max-width:800px;color:#b3003c;"></p>
+<div class="frame"><img src="herphoto1.jpg"></div>
+<button onclick="nextPage(3)">Click to enter secret letter</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>A Little Hidden Message For You💌</h1>
+<div class="frame"><img src="herphoto2.jpg"></div>
+<div class="word" id="secretText"></div>
+<button onclick="nextPage(4)">Click to know about our interaction</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<h1>Our Meetup🫶</h1>
+<p id="meetText" class="word" style="max-width:900px;"></p>
+<button onclick="nextPage(5)">Click to enter next surprise cutu</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+<h1>Compliments You Deserve Senior🥹</h1>
+<div class="diary">
+• Your calmness is beautiful🌸<br>
+• Your softness is rare🌺<br>
+• Your vibe is divine🪷<br>
+• Your positivity is magical✨<br>
+• Your energy inspires me🥹<br>
+• Your kindness is pure💖<br>
+• Your smile heals❤️‍🩹<br>
+• Your voice comforts🩷<br>
+• Your presence matters🫶<br>
+• You are truly special 💖
+</div>
+<div class="frame"><img src="herphoto3.jpg"></div>
+<button onclick="nextPage(6)">Enter for final celebration</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+<h1>Wishing You The Happiest Special Day Cutu</h1>
+
+<div class="scene">
+<div class="cake">
+<div class="layer"></div>
+<div class="layer"></div>
+<div class="layer"></div>
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+</div>
+</div>
+
+<button onclick="celebrate()">Click to blow candles</button>
+
+<div id="finalMsg" style="display:none;margin-top:20px;background:white;padding:20px;border-radius:20px;max-width:700px;">
+May your life shine brighter than candles on this cake🫶. Stay confident, kind and magical🌸. Enjoy every moment and keep smiling always🥹. You deserve endless happiness and success in everything you do. 💖
+</div>
+
+</div>
+
+<script>
+let music=document.getElementById("bgMusic")
+music.volume=.5
+
+function unlock(){
+if(document.getElementById("pass").value==="Miss Softie"){
+music.play().catch(()=>{})
+nextPage(1)
+animateTexts()
+}else{
+alert("Wrong Password 💔")
+}
+}
+
+function toggleMusic(){
+music.paused?music.play():music.pause()
+}
+
+function nextPage(current){
+document.getElementById("page"+current).classList.remove("active")
+document.getElementById("page"+(current+1)).classList.add("active")
+}
+
+/* BACKGROUND ENGINE */
+let bg=document.getElementById("bg")
+for(let i=0;i<60;i++){
+let s=document.createElement("div")
+s.className="sparkle"
+s.style.top=Math.random()*100+"%"
+s.style.left=Math.random()*100+"%"
+bg.appendChild(s)
+}
+for(let i=0;i<6;i++){
+let b=document.createElement("div")
+b.className="balloon"
+b.innerHTML="🎈"
+b.style.left=Math.random()*100+"%"
+bg.appendChild(b)
+}
+for(let i=0;i<5;i++){
+let c=document.createElement("div")
+c.className="cat"
+c.innerHTML="🐱"
+c.style.top=Math.random()*100+"%"
+c.style.left=Math.random()*100+"%"
+bg.appendChild(c)
+}
+for(let i=0;i<8;i++){
+let ch=document.createElement("div")
+ch.className="choco"
+ch.innerHTML="🍫"
+ch.style.left=Math.random()*100+"%"
+bg.appendChild(ch)
+}
+
+/* TEXT ANIMATION */
+function animateWords(element,text){
+let words=text.split(" ")
+element.innerHTML=""
+words.forEach((w,i)=>{
+let span=document.createElement("span")
+span.textContent=w+" "
+span.style.animationDelay=i*0.08+"s"
+element.appendChild(span)
+})
+}
+
+function animateTexts(){
+animateWords(document.getElementById("wishText"),
+"You  inspire  me  with  your  elegance ,  kindness  and  intelligence  every  single  day💖. The  way  you  carry  yourself  with  grace  and  positivity  makes  you  truly  special🩷 .  I  deeply  respect and  admire  you  as  a  senior  and  as  the  best  friend  I  could  ever  ask  for 🥹.  You  mean  more  to  me  than  words  can  express  and  I  am  truly  grateful  for  you🫶.")
+animateWords(document.getElementById("secretText"),
+"I am proud of you. You mean a lot to me. I wish you endless success, happiness and beautiful moments ahead.")
+animateWords(document.getElementById("meetText"),
+"We met randomly in a train journey as complete strangers. At first we barely knew anything about each other, but slowly throughout the journey everything changed. We talked for hours, shared stories, laughed endlessly and gossiped like old friends. Because of you that simple journey became one of the most memorable moments of my life. From strangers to someone incredibly important in my life, you truly made that day unforgettable for me senior🫶🥹🌺.")
+}
+
+/* FIREWORKS */
+let canvas=document.getElementById("fireCanvas")
+let ctx=canvas.getContext("2d")
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+let particles=[]
+function firework(x,y){
+for(let i=0;i<60;i++){
+particles.push({
+x:x,y:y,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*4+2,
+life:80
+})
+}}
+function animateFire(){
+ctx.clearRect(0,0,canvas.width,canvas.height)
+particles.forEach((p,i)=>{
+p.x+=Math.cos(p.angle)*p.speed
+p.y+=Math.sin(p.angle)*p.speed
+p.life--
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)"
+ctx.fillRect(p.x,p.y,3,3)
+if(p.life<=0)particles.splice(i,1)
+})
+requestAnimationFrame(animateFire)
+}
+animateFire()
+
+function celebrate(){
+document.getElementById("flame").style.display="none"
+let smoke=document.createElement("div")
+smoke.className="smoke"
+document.querySelector(".candle").appendChild(smoke)
+document.getElementById("finalMsg").style.display="block"
+for(let i=0;i<5;i++){
+setTimeout(()=>firework(Math.random()*canvas.width,Math.random()*canvas.height/2),i*400)
+}
+}
+</script>
+
+</body>
+</html>
